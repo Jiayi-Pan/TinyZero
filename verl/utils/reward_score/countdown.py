@@ -45,9 +45,9 @@ def evaluate_equation(equation_str):
     """Safely evaluate the arithmetic equation using eval() with precautions."""
     try:
         # Define a regex pattern that only allows numbers, operators, parentheses, and whitespace
-        allowed_pattern = r'^[\d+\-*/().\s]+$'
-        if not re.match(allowed_pattern, equation_str):
-            raise ValueError("Invalid characters in equation.")
+        allowed_pattern = r'^[\d+\-*/()\s]+$'
+        if not re.match(allowed_pattern, equation_str) or '**' in equation_str or '//' in equation_str:
+            return None
 
         # Evaluate the equation with restricted globals and locals
         result = eval(equation_str, {"__builtins__": None}, {})
@@ -108,4 +108,4 @@ def compute_score(solution_str, ground_truth, method='strict', format_score=0.1,
     except:
         if do_print:
             print(f"Error evaluating equation")
-        return format_score 
+        return format_score
